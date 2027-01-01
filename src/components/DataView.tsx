@@ -82,7 +82,7 @@ export function DataView({
       />
 
       {/* Galerie de thèmes */}
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-[var(--fg)]">Apparence</h2>
@@ -150,53 +150,52 @@ export function DataView({
       </section>
 
       {/* Résumé du stockage local */}
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <h2 className="text-base font-semibold text-[var(--fg)]">Contenu de ton compte</h2>
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div className="rounded-2xl bg-[var(--surface-subtle)] p-4">
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+          <div className="rounded-2xl bg-[var(--surface-subtle)] p-3.5 sm:p-4">
             <div className="text-xs text-[var(--mute)]">Opérations</div>
-            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--fg)]">
+            <div className="mt-1 font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--fg)]">
               {stats.txCount}
             </div>
           </div>
-          <div className="rounded-2xl bg-[var(--surface-subtle)] p-4">
+          <div className="rounded-2xl bg-[var(--surface-subtle)] p-3.5 sm:p-4">
             <div className="text-xs text-[var(--mute)]">Objectifs</div>
-            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--fg)]">
+            <div className="mt-1 font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--fg)]">
               {stats.goalCount}
             </div>
           </div>
-          <div className="rounded-2xl bg-[var(--surface-subtle)] p-4">
+          <div className="rounded-2xl bg-[var(--surface-subtle)] p-3.5 sm:p-4">
             <div className="text-xs text-[var(--mute)]">Budgets</div>
-            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--fg)]">
+            <div className="mt-1 font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--fg)]">
               {stats.budgetCount}
             </div>
           </div>
-          <div className="rounded-2xl bg-[var(--surface-subtle)] p-4">
+          <div className="rounded-2xl bg-[var(--surface-subtle)] p-3.5 sm:p-4">
             <div className="text-xs text-[var(--mute)]">Dettes</div>
-            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--fg)]">
+            <div className="mt-1 font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--fg)]">
               {stats.debtCount}
             </div>
           </div>
-          <div className="rounded-2xl bg-[var(--surface-subtle)] p-4">
+          <div className="col-span-2 sm:col-span-1 rounded-2xl bg-[var(--surface-subtle)] p-3.5 sm:p-4 flex items-center justify-between sm:block">
             <div className="text-xs text-[var(--mute)]">Jours planifiés</div>
-            <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--fg)]">
+            <div className="sm:mt-1 font-mono text-xl sm:text-2xl font-bold tabular-nums text-[var(--fg)]">
               {stats.dayCount}
             </div>
           </div>
         </div>
       </section>
 
-      <div className="grid sm:grid-cols-2 gap-4">
-        <section className="rounded-3xl card-elevated p-5 sm:p-6 flex flex-col justify-between">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <section className="rounded-2xl sm:rounded-3xl card-elevated p-3.5 sm:p-6 flex flex-col justify-between min-w-0">
           <div>
-            <h2 className="text-base font-semibold text-[var(--fg)]">Importer</h2>
-            <p className="mt-1.5 text-sm text-[var(--mute)] leading-relaxed">
-              Choisis le fichier{' '}
-              <span className="font-medium text-[var(--fg)]">donnees-2026.json</span> ou une
-              sauvegarde précédente pour fusionner ton historique.
+            <h2 className="text-sm sm:text-base font-semibold text-[var(--fg)]">Importer</h2>
+            <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[var(--mute)] leading-relaxed">
+              Choisis <span className="font-medium text-[var(--fg)]">donnees-2026.json</span> ou une
+              sauvegarde pour fusionner ton historique.
             </p>
           </div>
-          <div className="mt-5">
+          <div className="mt-4 sm:mt-5">
             <input
               ref={fileRef}
               id="imp"
@@ -208,36 +207,36 @@ export function DataView({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--fg)] transition-colors hover:bg-[var(--surface-subtle)] min-h-[42px] whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[var(--fg)] transition-colors hover:bg-[var(--surface-subtle)] min-h-[40px] sm:min-h-[42px]"
             >
-              <Upload className="w-4 h-4" strokeWidth={1.75} />
-              Choisir un fichier JSON
+              <Upload className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={1.75} />
+              <span>Importer JSON</span>
             </button>
           </div>
         </section>
 
-        <section className="rounded-3xl card-elevated p-5 sm:p-6 flex flex-col justify-between">
+        <section className="rounded-2xl sm:rounded-3xl card-elevated p-3.5 sm:p-6 flex flex-col justify-between min-w-0">
           <div>
-            <h2 className="text-base font-semibold text-[var(--fg)]">Sauvegarder</h2>
-            <p className="mt-1.5 text-sm text-[var(--mute)] leading-relaxed">
-              Fais une sauvegarde chaque fin de mois pour conserver une copie hors du navigateur.
+            <h2 className="text-sm sm:text-base font-semibold text-[var(--fg)]">Sauvegarder</h2>
+            <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[var(--mute)] leading-relaxed">
+              Fais une copie chaque fin de mois hors du navigateur.
             </p>
           </div>
-          <div className="mt-5">
+          <div className="mt-4 sm:mt-5">
             <button
               type="button"
               onClick={onExportJson}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[var(--acc)] px-5 py-2.5 text-sm font-semibold text-[var(--acc-fg)] transition-colors hover:bg-[var(--acc-hover)] min-h-[42px] whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--acc)] px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-[var(--acc-fg)] transition-colors hover:bg-[var(--acc-hover)] min-h-[40px] sm:min-h-[42px]"
             >
-              <Download className="w-4 h-4" strokeWidth={2} />
-              Télécharger mes données
+              <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2} />
+              <span>Télécharger</span>
             </button>
           </div>
         </section>
       </div>
 
       {/* Réinitialisation */}
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <h2 className="text-base font-semibold text-[var(--fg)]">Effacer mes données</h2>
         <p className="mt-1.5 text-sm text-[var(--mute)]">
           Supprime définitivement les opérations, objectifs, budgets, dettes et plannings de ce

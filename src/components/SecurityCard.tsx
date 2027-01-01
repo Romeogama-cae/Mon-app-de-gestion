@@ -153,7 +153,7 @@ export function SecurityCard({
   };
 
   return (
-    <section className="rounded-3xl card-elevated p-5 sm:p-6 space-y-5">
+    <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <span

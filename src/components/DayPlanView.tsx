@@ -205,9 +205,9 @@ export function DayPlanView({
         </button>
       </div>
 
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1 min-w-0 flex-1 sm:flex-none">
             <button
               type="button"
               onClick={() => {
@@ -215,7 +215,7 @@ export function DayPlanView({
                 setSelectedDay((d) => shiftIsoDate(d, -1));
               }}
               aria-label="Jour précédent"
-              className="inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] min-h-[40px] w-10"
+              className="inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] min-h-[40px] w-9 sm:w-10 shrink-0"
             >
               <ChevronLeft className="w-4 h-4" strokeWidth={2} />
             </button>
@@ -228,7 +228,7 @@ export function DayPlanView({
                 cancelEdit();
                 setSelectedDay(e.target.value);
               }}
-              className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-sm font-mono text-[var(--fg)] min-h-[40px]"
+              className="min-w-0 flex-1 sm:flex-none rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2 sm:px-3 py-1.5 text-xs sm:text-sm font-mono text-[var(--fg)] min-h-[40px]"
             />
             <button
               type="button"
@@ -237,7 +237,7 @@ export function DayPlanView({
                 setSelectedDay((d) => shiftIsoDate(d, 1));
               }}
               aria-label="Jour suivant"
-              className="inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] min-h-[40px] w-10"
+              className="inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] min-h-[40px] w-9 sm:w-10 shrink-0"
             >
               <ChevronRight className="w-4 h-4" strokeWidth={2} />
             </button>
@@ -250,7 +250,7 @@ export function DayPlanView({
                   cancelEdit();
                   setSelectedDay(getToday());
                 }}
-                className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--navy)] hover:bg-[var(--navy-soft)] shrink-0"
+                className="inline-flex h-10 w-9 sm:w-10 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--navy)] hover:bg-[var(--navy-soft)] shrink-0"
               >
                 <CalendarDays className="w-4 h-4" strokeWidth={2} />
               </button>
@@ -659,13 +659,13 @@ export function DayPlanView({
         </div>
       </section>
 
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <h2 className="text-base font-semibold text-[var(--fg)]">Ajouter une activité</h2>
         <form
           onSubmit={handleSubmit}
-          className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"
+          className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5"
         >
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 order-1">
             <label htmlFor="a-time" className="text-xs font-medium text-[var(--mute)]">
               Heure
             </label>
@@ -680,7 +680,7 @@ export function DayPlanView({
             />
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 col-span-2 lg:col-span-1 order-3 lg:order-2">
             <label htmlFor="a-name" className="text-xs font-medium text-[var(--mute)]">
               Activité
             </label>
@@ -695,7 +695,7 @@ export function DayPlanView({
             />
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 order-2 lg:order-3">
             <label htmlFor="a-cat" className="text-xs font-medium text-[var(--mute)]">
               Domaine
             </label>
@@ -714,7 +714,7 @@ export function DayPlanView({
             </select>
           </div>
 
-          <div className="flex items-end">
+          <div className="flex items-end col-span-2 lg:col-span-1 order-4">
             <button
               type="submit"
               className="w-full rounded-full bg-[var(--acc)] px-4 py-2.5 text-sm font-semibold text-[var(--acc-fg)] transition-colors hover:bg-[var(--acc-hover)] min-h-[42px] whitespace-nowrap"

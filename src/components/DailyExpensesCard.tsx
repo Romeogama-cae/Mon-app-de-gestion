@@ -127,7 +127,7 @@ export function DailyExpensesCard({
       : `Dépenses du ${formatDisplayDate(date)}`;
 
   return (
-    <section className="rounded-3xl card-elevated p-5 sm:p-6 space-y-5">
+    <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6 space-y-5">
       {/* Header + Live Status Banner */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -217,9 +217,9 @@ export function DailyExpensesCard({
       {/* Quick-Add Expense Form */}
       <form
         onSubmit={handleSubmit}
-        className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end"
+        className="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end"
       >
-        <div className="sm:col-span-4 flex flex-col gap-1">
+        <div className="col-span-1 sm:col-span-4 flex flex-col gap-1">
           <label
             htmlFor={`daily-cat-${date}`}
             className="text-xs font-medium text-[var(--mute)]"
@@ -240,7 +240,7 @@ export function DailyExpensesCard({
           </select>
         </div>
 
-        <div className="sm:col-span-3 flex flex-col gap-1">
+        <div className="col-span-1 sm:col-span-3 flex flex-col gap-1">
           <label
             htmlFor={`daily-amt-${date}`}
             className="text-xs font-medium text-[var(--mute)]"
@@ -260,7 +260,7 @@ export function DailyExpensesCard({
           />
         </div>
 
-        <div className="sm:col-span-4 flex flex-col gap-1">
+        <div className="col-span-2 sm:col-span-4 flex flex-col gap-1">
           <label
             htmlFor={`daily-note-${date}`}
             className="text-xs font-medium text-[var(--mute)]"
@@ -277,7 +277,7 @@ export function DailyExpensesCard({
           />
         </div>
 
-        <div className="sm:col-span-1 flex">
+        <div className="col-span-2 sm:col-span-1 flex">
           <button
             type="submit"
             title="Enregistrer la dépense du jour"
@@ -397,7 +397,7 @@ export function DailyExpensesCard({
           <div className="text-xs font-semibold text-[var(--mute)]">
             État des derniers jours
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
             {recentDays.map((entry) => {
               const selected = entry.date === date;
               return (
@@ -406,13 +406,13 @@ export function DailyExpensesCard({
                   type="button"
                   onClick={() => onSelectDate?.(entry.date)}
                   disabled={!onSelectDate}
-                  className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition-colors ${
+                  className={`flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-2 rounded-xl border px-3 py-2 text-left transition-colors min-w-0 ${
                     selected
                       ? 'border-[var(--navy)] bg-[var(--navy-soft)]'
                       : 'border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--surface-subtle)]'
                   } ${onSelectDate ? 'cursor-pointer' : 'cursor-default'}`}
                 >
-                  <div className="min-w-0">
+                  <div className="min-w-0 w-full sm:w-auto">
                     <div className="text-xs font-semibold text-[var(--fg)] truncate">
                       {entry.date === today ? "Aujourd'hui" : formatDisplayDate(entry.date)}
                     </div>
@@ -422,10 +422,10 @@ export function DailyExpensesCard({
                         style={{ backgroundColor: entry.meta.dotColor }}
                         aria-hidden="true"
                       />
-                      <span className="font-medium">{entry.meta.label}</span>
+                      <span className="font-medium truncate">{entry.meta.label}</span>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-bold tabular-nums text-[var(--fg)] shrink-0">
+                  <span className="font-mono text-xs font-bold tabular-nums text-[var(--fg)] shrink-0 whitespace-nowrap">
                     {formatFC(entry.total)}
                   </span>
                 </button>

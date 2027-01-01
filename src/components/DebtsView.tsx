@@ -101,14 +101,16 @@ export function DebtsView({
       </div>
 
       {state.meta.debts.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
           <div
-            className="rounded-2xl border border-[var(--line)] p-5"
+            className="rounded-2xl border border-[var(--line)] p-3.5 sm:p-5 min-w-0"
             style={{ backgroundColor: 'var(--bad-soft)', boxShadow: 'var(--shadow-card)' }}
           >
-            <div className="text-xs font-medium text-[var(--mute)]">Total que je dois</div>
+            <div className="text-[11px] sm:text-xs font-medium leading-tight text-[var(--mute)]">
+              Total que je dois
+            </div>
             <div
-              className={`mt-2 font-mono text-2xl font-semibold tabular-nums ${
+              className={`mt-1.5 sm:mt-2 font-mono text-base sm:text-2xl font-semibold tabular-nums break-words ${
                 owedByMe > 0 ? 'text-[var(--bad)]' : 'text-[var(--ok)]'
               }`}
             >
@@ -116,12 +118,14 @@ export function DebtsView({
             </div>
           </div>
           <div
-            className="rounded-2xl border border-[var(--line)] p-5"
+            className="rounded-2xl border border-[var(--line)] p-3.5 sm:p-5 min-w-0"
             style={{ backgroundColor: 'var(--ok-soft)', boxShadow: 'var(--shadow-card)' }}
           >
-            <div className="text-xs font-medium text-[var(--mute)]">Total qu&apos;on me doit</div>
+            <div className="text-[11px] sm:text-xs font-medium leading-tight text-[var(--mute)]">
+              Total qu&apos;on me doit
+            </div>
             <div
-              className={`mt-2 font-mono text-2xl font-semibold tabular-nums ${
+              className={`mt-1.5 sm:mt-2 font-mono text-base sm:text-2xl font-semibold tabular-nums break-words ${
                 owedToMe > 0 ? 'text-[var(--ok)]' : 'text-[var(--fg)]'
               }`}
             >
@@ -131,7 +135,7 @@ export function DebtsView({
         </div>
       )}
 
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base font-semibold text-[var(--fg)]">Dettes et créances</h2>
           {state.meta.debts.length > 0 && (
@@ -320,11 +324,11 @@ export function DebtsView({
         )}
       </section>
 
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <h2 className="text-base font-semibold text-[var(--fg)]">Ajouter</h2>
         <form
           onSubmit={handleSubmit}
-          className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
+          className="mt-4 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5"
         >
           <div className="flex flex-col gap-1.5">
             <label htmlFor="d-dir" className="text-xs font-medium text-[var(--mute)]">

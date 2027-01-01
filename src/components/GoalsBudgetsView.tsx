@@ -88,7 +88,7 @@ export function GoalsBudgetsView({
       </div>
 
       {/* Mes objectifs */}
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold text-[var(--fg)]">Mes objectifs</h2>
           {state.meta.goals.length > 0 && (
@@ -250,13 +250,13 @@ export function GoalsBudgetsView({
       </section>
 
       {/* Ajouter un objectif */}
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <h2 className="text-base font-semibold text-[var(--fg)]">Ajouter un objectif</h2>
         <form
           onSubmit={handleGoalSubmit}
-          className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"
+          className="mt-4 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3.5"
         >
-          <div className="flex flex-col gap-1.5 lg:col-span-2">
+          <div className="flex flex-col gap-1.5 col-span-2">
             <label htmlFor="g-name" className="text-xs font-medium text-[var(--mute)]">
               Objectif
             </label>
@@ -318,7 +318,7 @@ export function GoalsBudgetsView({
             />
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-5 flex justify-end">
+          <div className="flex items-end col-span-2 sm:col-span-1 lg:col-span-5 justify-end">
             <button
               type="submit"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--acc)] px-5 py-2.5 text-sm font-semibold text-[var(--acc-fg)] transition-colors hover:bg-[var(--acc-hover)] min-h-[42px] whitespace-nowrap"
@@ -331,7 +331,7 @@ export function GoalsBudgetsView({
       </section>
 
       {/* Budgets mensuels */}
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold text-[var(--fg)]">Budgets mensuels</h2>
           <span className="text-xs text-[var(--mute)]">
@@ -341,7 +341,7 @@ export function GoalsBudgetsView({
 
         <form
           onSubmit={handleBudgetSubmit}
-          className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5"
+          className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5"
         >
           <div className="flex flex-col gap-1.5">
             <label htmlFor="b-cat" className="text-xs font-medium text-[var(--mute)]">
@@ -379,7 +379,7 @@ export function GoalsBudgetsView({
             />
           </div>
 
-          <div className="flex items-end">
+          <div className="flex items-end col-span-2 sm:col-span-1">
             <button
               type="submit"
               className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--acc)] px-4 py-2.5 text-sm font-semibold text-[var(--acc-fg)] transition-colors hover:bg-[var(--acc-hover)] min-h-[42px] whitespace-nowrap"

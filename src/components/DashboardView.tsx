@@ -306,12 +306,12 @@ export function DashboardView({
   return (
     <div className="space-y-5">
       {/* Header Row */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
           <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[var(--fg)]">
             Tableau de bord
           </h1>
-          <p className="mt-0.5 text-sm text-[var(--mute)]">
+          <p className="mt-0.5 text-xs sm:text-sm text-[var(--mute)]">
             {data.allCount === 0
               ? 'Planifie, suis et organise tes ressources simplement.'
               : data.effectivePeriod.length === 4
@@ -321,14 +321,14 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex items-center gap-2 shrink-0">
           {data.allCount > 0 && (
             <select
               id="period-select"
               aria-label="Période"
               value={data.effectivePeriod}
               onChange={(e) => onPeriodChange(e.target.value)}
-              className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--fg)] min-h-[40px] cursor-pointer"
+              className="hidden sm:inline-flex rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--fg)] min-h-[40px] cursor-pointer"
             >
               {data.years.map((y) => (
                 <option key={y} value={y}>
@@ -365,25 +365,50 @@ export function DashboardView({
         </div>
       </div>
 
-      {/* Row 1: 4-Column KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      {/* Mobile period selector row */}
+      {data.allCount > 0 && (
+        <div className="sm:hidden -mt-2">
+          <select
+            aria-label="Période"
+            value={data.effectivePeriod}
+            onChange={(e) => onPeriodChange(e.target.value)}
+            className="w-full rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 text-sm font-medium text-[var(--fg)] min-h-[40px] cursor-pointer"
+          >
+            {data.years.map((y) => (
+              <option key={y} value={y}>
+                Année {y}
+              </option>
+            ))}
+            {data.months.map((m) => (
+              <option key={m} value={m}>
+                {formatMonthLabel(m)}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {/* Row 1: 4-Column KPI Strip (2x2 on mobile) */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         {/* Hero Featured Card */}
-        <div className="rounded-3xl hero-gradient-card p-5 flex flex-col justify-between min-h-[144px] transition-transform hover:-translate-y-0.5">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-sm font-medium text-white/90">Solde de la période</span>
+        <div className="rounded-2xl sm:rounded-3xl hero-gradient-card p-3.5 sm:p-5 flex flex-col justify-between min-h-[124px] sm:min-h-[144px] min-w-0 transition-transform hover:-translate-y-0.5">
+          <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+            <span className="text-xs sm:text-sm font-medium leading-tight text-white/90">
+              Solde de la période
+            </span>
             <button
               type="button"
               onClick={() => onNavigate('saisir')}
               aria-label="Saisir une opération"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#101714] transition-transform hover:scale-105 shrink-0"
+              className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white text-[#101714] transition-transform hover:scale-105 shrink-0"
             >
-              <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
             </button>
           </div>
-          <div className="mt-3 font-mono text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums text-white">
+          <div className="mt-2.5 sm:mt-3 font-mono text-base sm:text-2xl xl:text-[26px] font-bold leading-tight tracking-tight tabular-nums text-white break-words">
             {formatFC(data.solde)}
           </div>
-          <div className="mt-2 text-xs text-white/80">
+          <div className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs leading-snug text-white/80">
             {data.allCount === 0
               ? 'Commence par une première opération'
               : data.solde < 0
@@ -393,43 +418,47 @@ export function DashboardView({
         </div>
 
         {/* Revenus */}
-        <div className="rounded-3xl banner-rev p-5 flex flex-col justify-between min-h-[144px] hover:-translate-y-0.5 transition-transform">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-sm font-semibold opacity-90">Revenus</span>
+        <div className="rounded-2xl sm:rounded-3xl banner-rev p-3.5 sm:p-5 flex flex-col justify-between min-h-[124px] sm:min-h-[144px] min-w-0 hover:-translate-y-0.5 transition-transform">
+          <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+            <span className="text-xs sm:text-sm font-semibold leading-tight opacity-90">
+              Revenus
+            </span>
             <button
               type="button"
               onClick={() => onNavigate('saisir')}
               aria-label="Voir les revenus"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/80 dark:bg-white/10 text-current transition-colors hover:bg-white dark:hover:bg-white/20 shrink-0"
+              className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white/80 dark:bg-white/10 text-current transition-colors hover:bg-white dark:hover:bg-white/20 shrink-0"
             >
-              <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
             </button>
           </div>
-          <div className="mt-3 font-mono text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums">
+          <div className="mt-2.5 sm:mt-3 font-mono text-base sm:text-2xl xl:text-[26px] font-bold leading-tight tracking-tight tabular-nums break-words">
             {formatFC(data.rev)}
           </div>
-          <div className="mt-2 text-xs opacity-80">
+          <div className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs leading-snug opacity-80">
             {data.rev > 0 ? 'Entrées hors emprunts' : 'Aucun revenu enregistré'}
           </div>
         </div>
 
         {/* Dépenses */}
-        <div className={`rounded-3xl ${statusMeta.bannerClass} p-5 flex flex-col justify-between min-h-[144px] hover:-translate-y-0.5 transition-transform`}>
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-sm font-semibold opacity-95">Dépenses</span>
+        <div className={`rounded-2xl sm:rounded-3xl ${statusMeta.bannerClass} p-3.5 sm:p-5 flex flex-col justify-between min-h-[124px] sm:min-h-[144px] min-w-0 hover:-translate-y-0.5 transition-transform`}>
+          <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+            <span className="text-xs sm:text-sm font-semibold leading-tight opacity-95">
+              Dépenses
+            </span>
             <button
               type="button"
               onClick={() => onNavigate('saisir')}
               aria-label="Voir les dépenses"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/75 dark:bg-white/10 text-current transition-colors hover:bg-white dark:hover:bg-white/20 shrink-0"
+              className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white/75 dark:bg-white/10 text-current transition-colors hover:bg-white dark:hover:bg-white/20 shrink-0"
             >
-              <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
             </button>
           </div>
-          <div className="mt-3 font-mono text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums">
+          <div className="mt-2.5 sm:mt-3 font-mono text-base sm:text-2xl xl:text-[26px] font-bold leading-tight tracking-tight tabular-nums break-words">
             {formatFC(data.dep)}
           </div>
-          <div className="mt-2 flex items-center justify-between gap-2 text-xs font-medium">
+          <div className="mt-1.5 sm:mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-medium leading-snug">
             <span className="inline-flex items-center gap-1.5">
               <span
                 className="h-2 w-2 rounded-full shrink-0"
@@ -445,22 +474,24 @@ export function DashboardView({
         </div>
 
         {/* Épargné */}
-        <div className="rounded-3xl banner-epa p-5 flex flex-col justify-between min-h-[144px] hover:-translate-y-0.5 transition-transform">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-sm font-semibold opacity-90">Épargné</span>
+        <div className="rounded-2xl sm:rounded-3xl banner-epa p-3.5 sm:p-5 flex flex-col justify-between min-h-[124px] sm:min-h-[144px] min-w-0 hover:-translate-y-0.5 transition-transform">
+          <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+            <span className="text-xs sm:text-sm font-semibold leading-tight opacity-90">
+              Épargné
+            </span>
             <button
               type="button"
               onClick={() => onNavigate('objectifs')}
               aria-label="Voir les objectifs"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/80 dark:bg-white/10 text-current transition-colors hover:bg-white dark:hover:bg-white/20 shrink-0"
+              className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white/80 dark:bg-white/10 text-current transition-colors hover:bg-white dark:hover:bg-white/20 shrink-0"
             >
-              <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
             </button>
           </div>
-          <div className="mt-3 font-mono text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums">
+          <div className="mt-2.5 sm:mt-3 font-mono text-base sm:text-2xl xl:text-[26px] font-bold leading-tight tracking-tight tabular-nums break-words">
             {formatFC(data.epa)}
           </div>
-          <div className="mt-2 text-xs opacity-80">
+          <div className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs leading-snug opacity-80">
             {data.rev > 0 ? `Taux : ${data.savingsPct} %` : 'Mois sans revenu'}
           </div>
         </div>
@@ -469,7 +500,7 @@ export function DashboardView({
       {/* Daily Expense Threshold Banner */}
       <section
         aria-label="Dépense moyenne journalière"
-        className={`rounded-3xl ${statusMeta.bannerClass} px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4`}
+        className={`rounded-2xl sm:rounded-3xl ${statusMeta.bannerClass} p-4 sm:px-5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4`}
       >
         <div className="flex items-start sm:items-center gap-3.5 min-w-0">
           <span
@@ -568,10 +599,10 @@ export function DashboardView({
         />
       )}
 
-      {/* Row 2: 3-Column Bento Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      {/* Row 2: 3-Column Bento Grid (Analyse full width + Rappels & Catégories 2-by-2 on mobile) */}
+      <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4">
         {/* Capsule Bar Chart */}
-        <section className="lg:col-span-6 rounded-3xl card-elevated p-5 flex flex-col justify-between">
+        <section className="col-span-2 lg:col-span-6 rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-5 flex flex-col justify-between min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-[var(--fg)]">
@@ -720,38 +751,38 @@ export function DashboardView({
 
         {/* Reminders Card */}
         <section
-          className={`lg:col-span-3 rounded-3xl p-5 flex flex-col justify-between ${
+          className={`col-span-1 lg:col-span-3 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col justify-between min-w-0 ${
             primaryAlert ? 'banner-alert' : 'card-elevated'
           }`}
         >
           <div>
-            <h2 className="text-base font-semibold text-[var(--fg)]">Rappels</h2>
+            <h2 className="text-sm sm:text-base font-semibold text-[var(--fg)]">Rappels</h2>
             {primaryAlert ? (
-              <div className="mt-4">
-                <div className="text-base font-semibold leading-snug text-[var(--fg)]">
+              <div className="mt-3 sm:mt-4">
+                <div className="text-sm sm:text-base font-semibold leading-snug text-[var(--fg)]">
                   À régler
                 </div>
-                <p className="mt-1.5 text-sm text-[var(--mute)] leading-relaxed">
+                <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[var(--mute)] leading-relaxed break-words">
                   {primaryAlert.text}
                 </p>
                 {data.alerts.length > 1 && (
-                  <p className="mt-2 text-xs text-[var(--bad)] font-medium">
+                  <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs text-[var(--bad)] font-medium">
                     + {data.alerts.length - 1} autre{data.alerts.length > 2 ? 's' : ''} alerte
                     {data.alerts.length > 2 ? 's' : ''}
                   </p>
                 )}
               </div>
             ) : (
-              <div className="mt-4">
-                <div className="text-base font-semibold leading-snug text-[var(--fg)]">
+              <div className="mt-3 sm:mt-4">
+                <div className="text-sm sm:text-base font-semibold leading-snug text-[var(--fg)]">
                   {data.todayActivities.length > 0
-                    ? `Journée : ${data.todayDone}/${data.todayActivities.length} faites`
+                    ? `Journée : ${data.todayDone}/${data.todayActivities.length}`
                     : 'Tout est à jour'}
                 </div>
-                <p className="mt-1.5 text-sm text-[var(--mute)] leading-relaxed">
+                <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[var(--mute)] leading-relaxed">
                   {data.streak > 0
-                    ? `Série active de ${data.streak} jour${data.streak > 1 ? 's' : ''} consécutif${data.streak > 1 ? 's' : ''}.`
-                    : 'Pense à enregistrer tes mouvements du jour.'}
+                    ? `Série de ${data.streak} jour${data.streak > 1 ? 's' : ''}.`
+                    : 'Pense à saisir tes mouvements.'}
                 </p>
               </div>
             )}
@@ -760,55 +791,65 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate(primaryAlert ? primaryAlert.actionView : 'journee')}
-            className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[var(--navy)] px-4 py-2.5 text-sm font-semibold text-[var(--navy-fg)] transition-opacity hover:opacity-90 whitespace-nowrap"
+            className="mt-4 sm:mt-5 w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[var(--navy)] px-2.5 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold leading-tight text-center text-[var(--navy-fg)] transition-opacity hover:opacity-90"
           >
-            <CalendarClock className="w-4 h-4 shrink-0" strokeWidth={2} />
-            {primaryAlert ? primaryAlert.actionLabel : 'Ouvrir ma journée'}
+            <CalendarClock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2} />
+            <span>{primaryAlert ? primaryAlert.actionLabel : 'Ma journée'}</span>
           </button>
         </section>
 
         {/* Top Categories Card */}
-        <section className="lg:col-span-3 rounded-3xl card-elevated p-5 flex flex-col justify-between">
+        <section className="col-span-1 lg:col-span-3 rounded-2xl sm:rounded-3xl card-elevated p-3.5 sm:p-5 flex flex-col justify-between min-w-0">
           <div>
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-[var(--fg)]">Catégories</h2>
+            <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+              <h2 className="text-sm sm:text-base font-semibold text-[var(--fg)] truncate">
+                Catégories
+              </h2>
               <button
                 type="button"
                 onClick={() => onNavigate('saisir')}
                 title="Voir les catégories"
                 aria-label="Voir les catégories"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] transition-colors shrink-0"
+                className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--surface-subtle)] transition-colors shrink-0"
               >
-                <ArrowUpRight className="w-4 h-4" strokeWidth={1.85} />
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.85} />
               </button>
             </div>
 
             {data.sortedCats.length === 0 ? (
-              <p className="mt-4 text-sm text-[var(--mute)]">
+              <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-[var(--mute)]">
                 Aucune dépense sur cette période.
               </p>
             ) : (
-              <div className="mt-4 space-y-3">
+              <div className="mt-3 sm:mt-4 space-y-2.5 sm:space-y-3">
                 {data.sortedCats.slice(0, 5).map(([cat, amount], idx) => (
-                  <div key={cat} className="flex items-center justify-between gap-2.5">
-                    <div className="flex items-center gap-2.5 min-w-0">
+                  <div
+                    key={cat}
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2.5"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className="h-2.5 w-2.5 rounded-full shrink-0"
+                        className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: CAT_COLORS[idx % CAT_COLORS.length] }}
                         aria-hidden="true"
                       />
                       <div className="min-w-0">
-                        <div className="text-sm font-medium text-[var(--fg)] truncate">
+                        <div className="text-xs sm:text-sm font-medium text-[var(--fg)] truncate">
                           {cat}
                         </div>
-                        <div className="text-[11px] font-mono tabular-nums text-[var(--mute)]">
+                        <div className="hidden sm:block text-[11px] font-mono tabular-nums text-[var(--mute)]">
                           {data.dep > 0 ? Math.round((amount / data.dep) * 100) : 0} % des dépenses
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-xs font-semibold tabular-nums text-[var(--fg)] shrink-0">
-                      {formatFC(amount)}
-                    </span>
+                    <div className="flex items-center justify-between gap-1 pl-4 sm:pl-0 shrink-0">
+                      <span className="sm:hidden text-[10px] font-mono tabular-nums text-[var(--mute)]">
+                        {data.dep > 0 ? Math.round((amount / data.dep) * 100) : 0} %
+                      </span>
+                      <span className="font-mono text-[11px] sm:text-xs font-semibold tabular-nums text-[var(--fg)] whitespace-nowrap">
+                        {formatFC(amount)}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -818,9 +859,9 @@ export function DashboardView({
       </div>
 
       {/* Row 3: 2-Column Bento Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
         {/* Recent Operations */}
-        <section className="lg:col-span-7 rounded-3xl card-elevated p-5">
+        <section className="md:col-span-7 rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-5 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-semibold text-[var(--fg)]">Dernières opérations</h2>
             <button
@@ -873,7 +914,7 @@ export function DashboardView({
         </section>
 
         {/* Semi-Circle Progress Gauge */}
-        <section className="lg:col-span-5 rounded-3xl card-elevated p-5 flex flex-col justify-between">
+        <section className="md:col-span-5 rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-5 flex flex-col justify-between min-w-0">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-semibold text-[var(--fg)]">
               {data.gaugeUsingGoals ? 'Progression' : 'Épargne'}

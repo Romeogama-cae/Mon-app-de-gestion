@@ -155,7 +155,7 @@ export function TransactionsView({
         </p>
       </div>
 
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
             <h2 className="text-base font-semibold text-[var(--fg)]">Nouvelle opération</h2>
@@ -195,7 +195,7 @@ export function TransactionsView({
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <form onSubmit={handleSubmit} className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="t-cat" className="text-xs font-medium text-[var(--mute)]">
               Catégorie
@@ -260,7 +260,7 @@ export function TransactionsView({
             />
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-4 flex justify-end">
+          <div className="col-span-2 lg:col-span-4 flex justify-end">
             <button
               type="submit"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--acc)] px-6 py-2.5 text-sm font-semibold text-[var(--acc-fg)] transition-colors hover:bg-[var(--acc-hover)] min-h-[42px] whitespace-nowrap"
@@ -272,7 +272,7 @@ export function TransactionsView({
         </form>
       </section>
 
-      <section className="rounded-3xl card-elevated p-5 sm:p-6">
+      <section className="rounded-2xl sm:rounded-3xl card-elevated p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-[var(--fg)]">
@@ -288,8 +288,8 @@ export function TransactionsView({
           </div>
 
           {totalCount > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative">
+            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+              <div className="relative min-w-0">
                 <Search
                   className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--mute)]"
                   strokeWidth={1.75}
@@ -300,14 +300,14 @@ export function TransactionsView({
                   placeholder="Rechercher…"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="rounded-xl border border-[var(--line)] bg-[var(--surface)] pl-8 pr-3 py-1.5 text-xs text-[var(--fg)] min-h-[38px] w-48"
+                  className="w-full sm:w-48 rounded-xl border border-[var(--line)] bg-[var(--surface)] pl-8 pr-2.5 py-1.5 text-xs text-[var(--fg)] min-h-[38px]"
                 />
               </div>
               <select
                 aria-label="Filtrer par type"
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value as 'all' | TransactionType)}
-                className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--fg)] min-h-[38px]"
+                className="w-full sm:w-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2.5 sm:px-3 py-1.5 text-xs font-medium text-[var(--fg)] min-h-[38px]"
               >
                 <option value="all">Tous les types</option>
                 <option value="dep">Dépenses</option>
@@ -345,7 +345,7 @@ export function TransactionsView({
                     </div>
                   </div>
                   <div
-                    className={`font-mono text-sm font-semibold tabular-nums whitespace-nowrap shrink-0 ${
+                    className={`font-mono text-xs sm:text-sm font-semibold tabular-nums whitespace-nowrap shrink-0 ${
                       tx.t === 'rev'
                         ? 'text-[var(--ok)]'
                         : tx.t === 'epa'
