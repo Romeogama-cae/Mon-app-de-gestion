@@ -1,0 +1,6 @@
+{
+  "name": "Mes ressources",
+  "description": "Application de gestion personnelle en français : tableau de bord, saisie des revenus et dépenses, budgets, objectifs, dettes et planning quotidien. Données stockées localement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

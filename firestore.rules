@@ -1,0 +1,192 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidMonthKey(monthKey) {
+      return monthKey is string && monthKey.size() == 7 && monthKey.matches('^[0-9]{4}-[0-9]{2}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+    }
+
+    function ownsParentUser(userId) {
+      return isOwner(userId)
+        && exists(/databases/$(database)/documents/users/$(userId))
+        && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+    }
+
+    function isValidPalette(val) {
+      return val is string && val in [
+        'emerald', 'blue', 'cyan', 'ocean', 'red', 'coral', 'yellow', 'orange', 'berry', 'slate'
+      ];
+    }
+
+    function isValidAvatar(data) {
+      return !('avatarDataUrl' in data)
+        || data.avatarDataUrl == null
+        || (data.avatarDataUrl is string && data.avatarDataUrl.size() <= 120000 && data.avatarDataUrl.matches('^data:image/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$'));
+    }
+
+    // Blueprint validation helpers (called on BOTH create and update)
+    function isValidUserProfile(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 60
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 120
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && isValidPalette(data.palette)
+        && data.isDark is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && isValidAvatar(data);
+    }
+
+    function isValidUserMeta(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.goals is list
+        && data.goals.size() <= 200
+        && (data.goals.size() == 0 || data.goals[0] is map)
+        && data.debts is list
+        && data.debts.size() <= 200
+        && (data.debts.size() == 0 || data.debts[0] is map)
+        && data.budgets is map
+        && data.budgets.size() <= 100
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMonthDoc(data, userId, monthKey) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.monthKey is string
+        && data.monthKey == monthKey
+        && isValidMonthKey(data.monthKey)
+        && data.items is list
+        && data.items.size() <= 1000
+        && (data.items.size() == 0 || data.items[0] is map)
+        && data.days is map
+        && data.days.size() <= 32
+        && data.updatedAt is timestamp;
+    }
+
+    // /users/{userId} — Private profile & PII (strictly owner-only, no list)
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerified()
+        && isOwner(userId)
+        && incoming().keys().hasAll(['ownerId', 'displayName', 'email', 'palette', 'isDark', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['ownerId', 'displayName', 'email', 'avatarDataUrl', 'palette', 'isDark', 'createdAt', 'updatedAt'])
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'avatarDataUrl', 'palette', 'isDark', 'updatedAt']);
+
+      allow delete: if isVerified() && isOwner(userId);
+
+      // /users/{userId}/data/meta — Goals, debts, budgets
+      match /data/{docId} {
+        allow get: if isOwner(userId) && isValidId(docId) && docId == 'meta';
+        allow list: if false;
+
+        allow create: if isVerified()
+          && isOwner(userId)
+          && isValidId(docId)
+          && docId == 'meta'
+          && incoming().keys().hasAll(['ownerId', 'goals', 'debts', 'budgets', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'goals', 'debts', 'budgets', 'updatedAt'])
+          && isValidUserMeta(incoming(), userId)
+          && incoming().updatedAt == request.time
+          && ownsParentUser(userId);
+
+        allow update: if isVerified()
+          && isOwner(userId)
+          && isValidId(docId)
+          && docId == 'meta'
+          && isValidUserMeta(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['goals', 'debts', 'budgets', 'updatedAt'])
+          && ownsParentUser(userId);
+
+        allow delete: if isVerified()
+          && isOwner(userId)
+          && isValidId(docId)
+          && docId == 'meta'
+          && ownsParentUser(userId);
+      }
+
+      // /users/{userId}/months/{monthKey} — Transactions & daily activities per month
+      match /months/{monthKey} {
+        allow get: if isOwner(userId) && isValidMonthKey(monthKey);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isOwner(userId)
+          && isValidMonthKey(monthKey)
+          && incoming().keys().hasAll(['ownerId', 'monthKey', 'items', 'days', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'monthKey', 'items', 'days', 'updatedAt'])
+          && isValidMonthDoc(incoming(), userId, monthKey)
+          && incoming().updatedAt == request.time
+          && ownsParentUser(userId);
+
+        allow update: if isVerified()
+          && isOwner(userId)
+          && isValidMonthKey(monthKey)
+          && isValidMonthDoc(incoming(), userId, monthKey)
+          && incoming().ownerId == existing().ownerId
+          && incoming().monthKey == existing().monthKey
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['items', 'days', 'updatedAt'])
+          && ownsParentUser(userId);
+
+        allow delete: if isVerified()
+          && isOwner(userId)
+          && isValidMonthKey(monthKey)
+          && ownsParentUser(userId);
+      }
+    }
+  }
+}
